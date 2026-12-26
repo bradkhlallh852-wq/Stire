@@ -329,15 +329,17 @@ async function sendCredit(){
     alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
     closeCredit(); showPage('depSelect'); return;
   }
-  let reqId = Date.now();
+  let reqId = Date.now().toString().slice(-6);
   let sent = await sendTgWithButtons(
     `📱 طلب تحويل رصيد\n👤 الحساب: ${user}\n📡 الشبكة: ${name}\n💰 الفئة: ${pack}\n📞 الرقم: ${p}`,
-    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
+    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}`}]
   );
   if(!sent) return alert('❌ فشل إرسال طلب الرصيد! لم يتم خصم أي مبلغ من رصيدك.');
   userBalance -= price; updateWalletUI();
   alert('✅ تم إرسال طلب تحويل الرصيد بنجاح!'); closeCredit();
 }
+  
+
 
 function openSham(t){document.getElementById('shamTitle').innerText=t;showPage('shamPage');}
 function copyWallet(){navigator.clipboard.writeText(document.getElementById('wAddr').innerText);alert('تم نسخ عنوان المحفظة!');}
