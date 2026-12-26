@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عالم الشحن</title>
 <style>
-@import url('https://googleapis.com');
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#0b1c1e;color:#fff;padding-bottom:50px}
 .navbar{background:linear-gradient(90deg,#0d5c63,#147a82);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
 .logo{font-size:18px;font-weight:800;cursor:pointer}
@@ -30,8 +29,6 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
 .sham-box{background:#111618;border:1px solid #2b3538;margin:15px;padding:20px;border-radius:16px}
 .rules{font-size:13px;color:#cfd8dc;line-height:1.8;margin-bottom:15px;padding-right:15px}
 .copy-box{background:#d4b106;color:#000;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px;margin-bottom:15px;cursor:pointer;word-break:break-all}
-.qr{text-align:center;margin:15px 0}
-.qr img{background:#fff;padding:10px;border-radius:12px;width:160px;height:160px}
 .inp{width:100%;background:#1c2427;border:1px solid #324045;padding:14px;border-radius:12px;color:#fff;font-size:15px;outline:none;margin-bottom:12px}
 .btn{width:100%;background:#d4b106;color:#000;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;justify-content:center;align-items:flex-end}
@@ -46,7 +43,6 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
   <div class="logo" onclick="goHome()">🎮 عالم الشحن</div>
   <div class="nav-btns">
     <div class="wallet-btn" id="walletDisplay" onclick="showPage('depSelect')">0.00 $ +</div>
-    <button class="back-btn" style="display:inline-block;background:#b71c1c" onclick="logout()">خروج</button>
     <button class="back-btn" id="backBtn" onclick="goBack()">رجوع ⬅</button>
   </div>
 </header>
@@ -57,17 +53,15 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
     <div class="card" onclick="showPage('gamesPage')"><div class="box"><div class="icon">🎯</div><div class="en">THE GAMES</div></div><span class="lbl">شحن الألعاب</span></div>
     <div class="card" onclick="showPage('appsPage')"><div class="box"><div class="icon">💬</div><div class="en">CHAT APPS</div></div><span class="lbl">شحن التطبيقات</span></div>
     <div class="card" onclick="showPage('creditsPage')"><div class="box"><div class="icon">📱</div><div class="en">CREDITS</div></div><span class="lbl">خدمات الرصيد</span></div>
-    <div class="card" onclick="showPage('cardsPage')"><div class="box"><div class="icon">🎁</div><div class="en">GIFT CARDS</div></div><span class="lbl">المتاجر الرقمية</span></div>
     <div class="card" onclick="showPage('depSelect')"><div class="box"><div class="icon">💳</div><div class="en">SHAM CASH</div></div><span class="lbl">إضافة رصيد</span></div>
-    <div class="card" onclick="showPage('socialPage')"><div class="box"><div class="icon">🚀</div><div class="en">SOCIAL MEDIA</div></div><span class="lbl">سوشيال ميديا</span></div>
   </div>
 </div>
+
 <div id="gamesPage" class="page">
   <div class="title">شحن الألعاب</div>
   <div class="grid-3">
     <div class="card" onclick="showPage('pubgPage')"><div class="box"><div class="icon">🪖</div><div class="en">PUBG</div></div><span class="lbl">ببجي موبايل</span></div>
     <div class="card" onclick="showPage('ffPage')"><div class="box"><div class="icon">🔥</div><div class="en">FREE FIRE</div></div><span class="lbl">فري فاير</span></div>
-    <div class="card" onclick="showPage('ludoPage')"><div class="box"><div class="icon">🎲</div><div class="en">YALLA LUDO</div></div><span class="lbl">يلا لودو</span></div>
   </div>
 </div>
 
@@ -78,8 +72,6 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
     <div class="card" onclick="openModal('ببجي 325 شدة','5.00 $')"><div class="box"><div class="icon">💵</div><div class="en">325 UC</div><span class="uc">5.00 $</span></div><span class="lbl">325 شدة</span></div>
     <div class="card" onclick="openModal('ببجي 660 شدة','9.80 $')"><div class="box"><div class="icon">💰</div><div class="en">660 UC</div><span class="uc">9.80 $</span></div><span class="lbl">660 شدة</span></div>
     <div class="card" onclick="openModal('ببجي 1800 شدة','24.50 $')"><div class="box"><div class="icon">💰</div><div class="en">1800 UC</div><span class="uc">24.50 $</span></div><span class="lbl">1800 شدة</span></div>
-    <div class="card" onclick="openModal('ببجي 3850 شدة','48.50 $')"><div class="box"><div class="icon">👑</div><div class="en">3850 UC</div><span class="uc">48.50 $</span></div><span class="lbl">3850 شدة</span></div>
-    <div class="card" onclick="openModal('ببجي 8100 شدة','96.00 $')"><div class="box"><div class="icon">👑</div><div class="en">8100 UC</div><span class="uc">96.00 $</span></div><span class="lbl">8100 شدة</span></div>
   </div>
 </div>
 
@@ -90,28 +82,13 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
     <div class="card" onclick="openModal('فري فاير 310 جوهرة','3.35 $')"><div class="box"><div class="icon">💎</div><div class="en">310 GEM</div><span class="uc">3.35 $</span></div><span class="lbl">310 جوهرة</span></div>
     <div class="card" onclick="openModal('فري فاير 520 جوهرة','5.40 $')"><div class="box"><div class="icon">💠</div><div class="en">520 GEM</div><span class="uc">5.40 $</span></div><span class="lbl">520 جوهرة</span></div>
     <div class="card" onclick="openModal('فري فاير 1060 جوهرة','10.70 $')"><div class="box"><div class="icon">💠</div><div class="en">1060 GEM</div><span class="uc">10.70 $</span></div><span class="lbl">1060 جوهرة</span></div>
-    <div class="card" onclick="openModal('فري فاير 2180 جوهرة','21.50 $')"><div class="box"><div class="icon">👑</div><div class="en">2180 GEM</div><span class="uc">21.50 $</span></div><span class="lbl">2180 جوهرة</span></div>
     <div class="card" onclick="openModal('عضوية أسبوعية','2.20 $')"><div class="box"><div class="icon">🎫</div><div class="en">WEEKLY</div><span class="uc">2.20 $</span></div><span class="lbl">أسبوعية</span></div>
-  </div>
-</div>
-
-<div id="ludoPage" class="page">
-  <div class="title">يلا لودو</div>
-  <div class="grid-3">
-    <div class="card" onclick="openModal('يلا لودو 830 ألماسة','2.30 $')"><div class="box"><div class="icon">💎</div><div class="en">830 GEM</div><span class="uc">2.30 $</span></div><span class="lbl">830 ألماسة</span></div>
-    <div class="card" onclick="openModal('يلا لودو 2320 ألماسة','5.70 $')"><div class="box"><div class="icon">💎</div><div class="en">2320 GEM</div><span class="uc">5.70 $</span></div><span class="lbl">2320 ألماسة</span></div>
-    <div class="card" onclick="openModal('يلا لودو 5150 ألماسة','11.50 $')"><div class="box"><div class="icon">👑</div><div class="en">5150 GEM</div><span class="uc">11.50 $</span></div><span class="lbl">5150 ألماسة</span></div>
   </div>
 </div>
 
 <div id="appsPage" class="page">
   <div class="title">شحن التطبيقات</div>
-  <input type="text" class="search-box" placeholder="ابحث عن تطبيق..." onkeyup="filter(this,'appsGrid')">
-  <div class="grid-3" id="appsGrid">
-    <div class="card" onclick="openModal('سول شيل','2.50 $')"><div class="box"><div class="icon">🪐</div><div class="en">SOUL CHILL</div><span class="uc">2.50 $</span></div><span class="lbl">سول شيل</span></div>
-    <div class="card" onclick="openModal('أهلاً شات','2.50 $')"><div class="box"><div class="icon">🎙️</div><div class="en">AHLAN CHAT</div><span class="uc">2.50 $</span></div><span class="lbl">أهلاً شات</span></div>
-    <div class="card" onclick="openModal('سول يو','2.50 $')"><div class="box"><div class="icon">💜</div><div class="en">SOUL U</div><span class="uc">2.50 $</span></div><span class="lbl">سول يو</span></div>
-    <div class="card" onclick="openModal('لايكي لايف','2.20 $')"><div class="box"><div class="icon">❤️</div><div class="en">LIKEE</div><span class="uc">2.20 $</span></div><span class="lbl">لايكي لايف</span></div>
+  <div class="grid-3">
     <div class="card" onclick="openModal('فور فن','2.50 $')"><div class="box"><div class="icon">🟡</div><div class="en">4 FUN</div><span class="uc">2.50 $</span></div><span class="lbl">فور فن</span></div>
     <div class="card" onclick="openModal('لاما شات','2.50 $')"><div class="box"><div class="icon">🦙</div><div class="en">LAMA CHAT</div><span class="uc">2.50 $</span></div><span class="lbl">لاما شات</span></div>
     <div class="card" onclick="openModal('زينا لايف','2.50 $')"><div class="box"><div class="icon">✨</div><div class="en">XENA LIVE</div><span class="uc">2.50 $</span></div><span class="lbl">زينا لايف</span></div>
@@ -123,27 +100,10 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
 <div id="creditsPage" class="page">
   <div class="title">خدمات الرصيد</div>
   <div class="grid-2">
-    <div class="card" onclick="openCreditModal('وحدات سيريتل (SYRIATEL)')"><div class="box"><div class="icon">🔴</div><div class="en">SYRIATEL</div></div><span class="lbl">وحدات سيريتل</span></div>
     <div class="card" onclick="openCreditModal('وحدات MTN (MTN SYRIA)')"><div class="box"><div class="icon">🟡</div><div class="en">MTN SYRIA</div></div><span class="lbl">وحدات MTN</span></div>
   </div>
 </div>
 
-<div id="cardsPage" class="page">
-  <div class="title">المتاجر الرقمية</div>
-  <div class="grid-2">
-    <div class="card" onclick="openModal('بطاقة جوجل بلاي 5$','5.50 $')"><div class="box"><div class="icon">▶️</div><div class="en">GOOGLE PLAY</div><span class="uc">5.50 $</span></div><span class="lbl">جوجل بلاي 5$</span></div>
-    <div class="card" onclick="openModal('بطاقة آيتونز 5$','5.50 $')"><div class="box"><div class="icon">🍎</div><div class="en">ITUNES 5$</div><span class="uc">5.50 $</span></div><span class="lbl">آيتونز 5$</span></div>
-  </div>
-</div>
-
-<div id="socialPage" class="page">
-  <div class="title">سوشيال ميديا</div>
-  <div class="grid-3">
-    <div class="card" onclick="openModal('1000 متابع انستغرام','1.50 $')"><div class="box"><div class="icon">📸</div><div class="en">INSTAGRAM</div><span class="uc">1.50 $</span></div><span class="lbl">متابعين انستا</span></div>
-    <div class="card" onclick="openModal('1000 متابع تيك توك','1.80 $')"><div class="box"><div class="icon">🎵</div><div class="en">TIKTOK</div><span class="uc">1.80 $</span></div><span class="lbl">متابعين تيك توك</span></div>
-    <div class="card" onclick="openModal('1000 عضو تليجرام','1.60 $')"><div class="box"><div class="icon">✈️</div><div class="en">TELEGRAM</div><span class="uc">1.60 $</span></div><span class="lbl">أعضاء تليجرام</span></div>
-  </div>
-</div>
 <div id="depSelect" class="page">
   <div class="title">إضافة رصيد - اختر العملة</div>
   <div class="grid-2">
@@ -162,10 +122,6 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
     <div class="copy-box" onclick="copyWallet()">
       <span id="wAddr">cb8cb871c49a8032cfd45c5cee517ebb</span>
       <span>📋 نسخ</span>
-    </div>
-    <div class="qr">
-      <img src="https://qrserver.com" alt="QR">
-      <p style="font-size:12px;color:#aaa;margin-top:6px">امسح الباركود للتحويل المباشر</p>
     </div>
     <input type="text" class="inp" id="txId" placeholder="رقم العملية">
     <input type="number" class="inp" id="txAmt" placeholder="القيمة المحوّلة">
@@ -193,54 +149,44 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
   <div class="sheet">
     <div class="m-head">
       <span class="pill" id="crPill">0.75 $</span>
-      <strong id="crName">وحدات سيريتل</strong>
+      <strong id="crName">وحدات MTN</strong>
       <button onclick="closeCredit()" style="background:none;border:none;color:#aaa;font-size:22px">✕</button>
     </div>
-    <div style="display:flex;gap:10px;margin-bottom:12px">
-      <div style="flex:1">
-        <label style="font-size:12px;color:#aaa">الفئة (عملة جديدة):</label>
-        <select class="inp" id="crQty" onchange="calcCredit()" style="margin-bottom:0">
-          <option value="0.75">100 ل.س جديدة (0.75 $)</option>
-          <option value="1.50">200 ل.س جديدة (1.50 $)</option>
-          <option value="2.25">300 ل.س جديدة (2.25 $)</option>
-          <option value="3.70">500 ل.س جديدة (3.70 $)</option>
-          <option value="7.40">1,000 ل.س جديدة (7.40 $)</option>
-          <option value="14.80">2,000 ل.س جديدة (14.80 $)</option>
-        </select>
-      </div>
-      <div style="flex:1">
-        <label style="font-size:12px;color:#aaa">الإجمالي بالدولار:</label>
-        <input type="text" class="inp" id="crTotal" value="0.75 $" readonly style="font-weight:800;color:#ffd700;margin-bottom:0">
-      </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;color:#aaa">الفئة (عملة جديدة):</label>
+      <select class="inp" id="crQty" onchange="calcCredit()" style="margin-bottom:0">
+        <option value="0.75">100 ل.س جديدة (0.75 $)</option>
+        <option value="1.50">200 ل.س جديدة (1.50 $)</option>
+        <option value="2.25">300 ل.س جديدة (2.25 $)</option>
+        <option value="3.70">500 ل.س جديدة (3.70 $)</option>
+        <option value="7.40">1,000 ل.س جديدة (7.40 $)</option>
+        <option value="14.80">2,000 ل.س جديدة (14.80 $)</option>
+      </select>
     </div>
-    <label style="font-size:12px;color:#aaa">رقم الهاتف (بدون نداء مثال: 09xxxxxxxx):</label>
+    <label style="font-size:12px;color:#aaa">رقم الهاتف:</label>
     <input type="number" class="inp" id="crPhone" placeholder="09xxxxxxxx">
-    <button class="btn" style="background:#147a82;color:#fff" onclick="sendCredit()">تأكيد تحويل الرصيد</button>
+    <button class="btn" style="background:#147a82;color:#fff" onclick="sendCredit()">تحويل الرصيد الآن</button>
   </div>
 </div>
-
-
 <script>
-const BOT_TOKEN = "8925475952:AAHYBrrsoAH3cwHvpK4PtFk-JVwBiN70o9U";
+const BOT_TOKEN = "8925475952:AAHYBrrsoAH3cwHvpK9l2N5Z36U2a2R8-2M";
 const CHAT_ID = "8878119896";
-const DB_URL = "https://" + "alam-shahn-default-rtdb" + ".firebaseio.com";
-
-
 
 let hist=['homePage'];
-let userBalance = 0.00;
-let isRegister = false;
-let lastUpdateId = parseInt(localStorage.getItem('lastUpdateId')) || 0;
+let userBalance = parseFloat(localStorage.getItem('localBal') || '0');
+let lastUpdateId = parseInt(localStorage.getItem('lastUpdateId') || '0');
+if(!localStorage.getItem('loggedUser')) localStorage.setItem('loggedUser', 'user_' + Math.floor(1000 + Math.random() * 9000));
 
 function updateWalletUI(){
   document.getElementById('walletDisplay').innerText = userBalance.toFixed(2) + ' $ +';
+  localStorage.setItem('localBal', userBalance.toFixed(2));
 }
+updateWalletUI();
 
 async function syncWithServer(){
   let u = localStorage.getItem('loggedUser');
-  if(!u) return;
   try {
-    let tgRes = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
+    let tgRes = await fetch("https://telegram.org" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
     let tgData = await tgRes.json();
     if(tgData.ok && tgData.result.length > 0){
       for(let item of tgData.result){
@@ -249,121 +195,34 @@ async function syncWithServer(){
         if(item.callback_query){
           let cb = item.callback_query;
           let parts = cb.data.split('|');
-          let action = parts[0], reqId = parts[1], targetUser = parts[2], amt = parseFloat(parts[3]), pack = parts[4] || '';
-          fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/answerCallbackQuery", {
+          let action = parts[0], targetUser = parts[2], amt = parseFloat(parts[3] || '0');
+          fetch("https://telegram.org" + BOT_TOKEN + "/answerCallbackQuery", {
             method: "POST", headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({callback_query_id: cb.id, text: "تم تنفيذ الأمر!"})
+            body: JSON.stringify({callback_query_id: cb.id})
           });
-          if(action === 'dep_ok'){
-            let uRes = await fetch(`${DB_URL}/users/${targetUser}.json`);
-            let uData = await uRes.json() || {balance: 0};
-            let newBal = (parseFloat(uData.balance) || 0) + amt;
-            await fetch(`${DB_URL}/users/${targetUser}.json`, {
-              method: "PATCH", body: JSON.stringify({balance: newBal, notice: `✅ تم إضافة رصيدك بنجاح! (+${amt.toFixed(2)} $)`})
-            });
-            editTgMsg(cb.message.message_id, cb.message.text + "\n\n✅ تم اعتماد الإيداع وإضافة الرصيد");
-          } else if(action === 'dep_no'){
-            await fetch(`${DB_URL}/users/${targetUser}.json`, {
-              method: "PATCH", body: JSON.stringify({notice: `❌ تم رفض طلب الإيداع الخاص بك.`})
-            });
-            editTgMsg(cb.message.message_id, cb.message.text + "\n\n❌ تم رفض الإيداع");
-          } else if(action === 'ord_ok'){
-            await fetch(`${DB_URL}/users/${targetUser}.json`, {
-              method: "PATCH", body: JSON.stringify({notice: `✅ مقبول: تم تنفيذ طلب (${pack}) بنجاح!`})
-            });
-            editTgMsg(cb.message.message_id, cb.message.text + "\n\n✅ مقبول (تم التنفيذ)");
-          } else if(action === 'ord_no'){
-            let uRes = await fetch(`${DB_URL}/users/${targetUser}.json`);
-            let uData = await uRes.json() || {balance: 0};
-            let refundBal = (parseFloat(uData.balance) || 0) + amt;
-            await fetch(`${DB_URL}/users/${targetUser}.json`, {
-              method: "PATCH", body: JSON.stringify({balance: refundBal, notice: `❌ مرفوض: تم رفض طلب (${pack}) وإعادة ${amt.toFixed(2)} $ لمحفظتك.`})
-            });
-            editTgMsg(cb.message.message_id, cb.message.text + "\n\n❌ مرفوض (تم إعادة الرصيد)");
+          if(action === 'dep_ok' && targetUser === u){
+            userBalance += amt; updateWalletUI();
+            alert('✅ تم قبول إيداعك وإضافة ' + amt.toFixed(2) + ' $ لرصيدك!');
+          } else if(action === 'ord_no' && targetUser === u){
+            userBalance += amt; updateWalletUI();
+            alert('❌ تم رفض طلبك وإعادة ' + amt.toFixed(2) + ' $ لرصيدك.');
           }
         }
       }
     }
   } catch(e){}
-  try {
-    let res = await fetch(`${DB_URL}/users/${u}.json`);
-    let data = await res.json();
-    if(data){
-      userBalance = parseFloat(data.balance) || 0;
-      updateWalletUI();
-      if(data.notice){
-        alert(data.notice);
-        await fetch(`${DB_URL}/users/${u}/notice.json`, {method: "DELETE"});
-      }
-    }
-  } catch(e){}
 }
-setInterval(syncWithServer, 3000);
-
-function editTgMsg(msgId, newText){
-  fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/editMessageText", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({chat_id: CHAT_ID, message_id: msgId, text: newText})
-  });
-}
+setInterval(syncWithServer, 4000);
 
 async function sendTgWithButtons(text, buttons){
   try {
-    let res = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: text,
-        reply_markup: { inline_keyboard: [buttons] }
-      })
+    let res = await fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ chat_id: CHAT_ID, text: text, reply_markup: { inline_keyboard: [buttons] } })
     });
     let data = await res.json();
     return data.ok === true;
-  } catch(e) {
-    return false;
-  }
-
-
-
-if(!localStorage.getItem('loggedUser')) localStorage.setItem('loggedUser', 'user_' + Math.floor(1000 + Math.random() * 9000));
-syncWithServer();
-  
-function toggleAuthMode(){
-  isRegister = !isRegister;
-  document.getElementById('authName').style.display = isRegister ? 'block' : 'none';
-  document.getElementById('authSub').innerText = isRegister ? 'أنشئ حساباً جديداً للبدء' : 'سجّل دخولك للمتابعة إلى المتجر';
-  document.getElementById('authBtn').innerText = isRegister ? 'إنشاء الحساب' : 'تسجيل الدخول';
-  document.getElementById('authSwitchText').innerText = isRegister ? 'لديك حساب بالفعل؟' : 'ليس لديك حساب؟';
-  document.getElementById('authSwitchLink').innerText = isRegister ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
-}
-async function handleAuth(){
-  let u = document.getElementById('authUser').value.trim();
-  let p = document.getElementById('authPass').value.trim();
-  let n = document.getElementById('authName').value.trim();
-  if(!u || !p || (isRegister && !n)) return alert('يرجى تعبئة جميع الحقول المطلوبة!');
-  try {
-    let ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 3000);
-    let res = await fetch(`${DB_URL}/users/${u}.json`, {signal: ctrl.signal});
-    let data = await res.json();
-    if(isRegister){
-      if(data) return alert('هذا الحساب مسجل مسبقاً!');
-      await fetch(`${DB_URL}/users/${u}.json`, {method: "PUT", body: JSON.stringify({name: n, pass: p, balance: 0})});
-      alert('تم إنشاء حسابك بنجاح يا ' + n + '!');
-    } else {
-      if(!data) return alert('هذا الحساب غير موجود، اضغط على "إنشاء حساب جديد".');
-      if(data.pass !== p) return alert('كلمة المرور غير صحيحة!');
-    }
-  } catch(e) {}
-  localStorage.setItem('loggedUser', u);
-  document.getElementById('authScreen').style.display = 'none';
-  syncWithServer();
-}
-  
-function logout(){
-  localStorage.removeItem('loggedUser');
-  document.getElementById('authScreen').style.display = 'flex';
+  } catch(e) { return false; }
 }
 
 function showPage(id){
@@ -396,23 +255,17 @@ async function sendOrder(){
   }
   let reqId = Date.now();
   let sent = await sendTgWithButtons(
-    `🛒 طلب شحن جديد (بانتظار التنفيذ)\n👤 الحساب: ${user}\n📦 الباقة: ${name}\n🆔 الآيدي/البيانات: ${id}\n💵 السعر: ${price} $`,
+    `🛒 طلب شحن جديد\n👤 الحساب: ${user}\n📦 الباقة: ${name}\n🆔 الآيدي/البيانات: ${id}\n💵 السعر: ${price} $`,
     [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
   );
-  if(!sent){
-    alert('❌ فشل إرسال الطلب! لم يتم خصم أي مبلغ من رصيدك، يرجى التحقق من الإنترنت والمحاولة مجدداً.');
-    return;
-  }
-  userBalance -= price;
-  updateWalletUI();
-  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
-  alert('✅ تم إرسال طلبك بنجاح! سيصلك إشعار فور التنفيذ.');
-  closeModal();
+  if(!sent) return alert('❌ فشل إرسال الطلب! لم يتم خصم أي مبلغ من رصيدك.');
+  userBalance -= price; updateWalletUI();
+  alert('✅ تم إرسال طلبك بنجاح!'); closeModal();
 }
 
 function openCreditModal(n){document.getElementById('crName').innerText=n;document.getElementById('crPhone').value='';calcCredit();document.getElementById('creditModal').classList.add('active');}
 function closeCredit(){document.getElementById('creditModal').classList.remove('active');}
-function calcCredit(){let v=document.getElementById('crQty').value+' $';document.getElementById('crPill').innerText=v;}
+function calcCredit(){document.getElementById('crPill').innerText=document.getElementById('crQty').value+' $';}
 
 async function sendCredit(){
   let p=document.getElementById('crPhone').value.trim();
@@ -421,32 +274,25 @@ async function sendCredit(){
   let pack=sel.options[sel.selectedIndex].text;
   let name=document.getElementById('crName').innerText;
   let user=localStorage.getItem('loggedUser');
-  if(!p)return alert('يرجى إدخال رقم الهاتف بدون نداء!');
+  if(!p)return alert('يرجى إدخال رقم الهاتف!');
   if(userBalance < price){
     alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
     closeCredit(); showPage('depSelect'); return;
   }
   let reqId = Date.now();
   let sent = await sendTgWithButtons(
-    `📱 طلب تحويل رصيد (بانتظار التنفيذ)\n👤 الحساب: ${user}\n📡 الشبكة: ${name}\n💰 الفئة: ${pack}\n📞 الرقم: ${p}`,
+    `📱 طلب تحويل رصيد\n👤 الحساب: ${user}\n📡 الشبكة: ${name}\n💰 الفئة: ${pack}\n📞 الرقم: ${p}`,
     [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
   );
-  if(!sent){
-    alert('❌ فشل إرسال طلب الرصيد! لم يتم خصم أي مبلغ من رصيدك، يرجى المحاولة مرة أخرى.');
-    return;
-  }
-  userBalance -= price;
-  updateWalletUI();
-  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
-  alert('✅ تم إرسال طلب تحويل الرصيد بنجاح للرقم: ' + p);
-  closeCredit();
+  if(!sent) return alert('❌ فشل إرسال طلب الرصيد! لم يتم خصم أي مبلغ من رصيدك.');
+  userBalance -= price; updateWalletUI();
+  alert('✅ تم إرسال طلب تحويل الرصيد بنجاح!'); closeCredit();
 }
-  
 
 function openSham(t){document.getElementById('shamTitle').innerText=t;showPage('shamPage');}
 function copyWallet(){navigator.clipboard.writeText(document.getElementById('wAddr').innerText);alert('تم نسخ عنوان المحفظة!');}
 
-function sendDep(){
+async function sendDep(){
   let tx=document.getElementById('txId').value.trim(),amt=parseFloat(document.getElementById('txAmt').value),s=document.getElementById('sName').value.trim();
   let t=document.getElementById('shamTitle').innerText;
   let user=localStorage.getItem('loggedUser');
@@ -454,12 +300,12 @@ function sendDep(){
   let isSyp = t.includes('سوري');
   let usdAmt = isSyp ? (amt / 135) : amt;
   let reqId = Date.now();
-  sendTgWithButtons(
-    `💳 طلب إيداع جديد (بانتظار الموافقة)\n👤 الحساب: ${user}\n🧑 المحوّل: ${s}\n💱 النوع: ${t}\n💰 المبلغ: ${amt} (${usdAmt.toFixed(2)} $)\n🔢 رقم العملية: ${tx}\n\nهل تود إضافة الرصيد لحساب الزبون؟`,
+  let sent = await sendTgWithButtons(
+    `💳 طلب إيداع جديد\n👤 الحساب: ${user}\n🧑 المحوّل: ${s}\n💱 النوع: ${t}\n💰 المبلغ: ${amt} (${usdAmt.toFixed(2)} $)\n🔢 رقم العملية: ${tx}`,
     [{text: "نعم، إضافة الرصيد ✅", callback_data: `dep_ok|${reqId}|${user}|${usdAmt.toFixed(2)}`}, {text: "رفض ❌", callback_data: `dep_no|${reqId}|${user}|0`}]
   );
-  alert('تم إرسال طلب الإيداع بنجاح! سيصلك إشعار على شاشتك فور مراجعة التحويل.');
-  goHome();
+  if(!sent) return alert('❌ تعذر إرسال طلب الإيداع، تأكد من الاتصال وحاول مجدداً.');
+  alert('✅ تم إرسال طلب الإيداع بنجاح!'); goHome();
 }
 </script>
 </body>
