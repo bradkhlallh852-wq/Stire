@@ -220,7 +220,9 @@ updateWalletUI();
             userBalance += amt; updateWalletUI();
             alert('✅ تم قبول إيداعك وإضافة ' + amt.toFixed(2) + ' $ لرصيدك!');
           } else if(action === 'ord_ok' && targetUser === u){
-            document.getElementById('doneTitle').innerText = 'تم شحن: ' + packName;
+            let mLine = cb.message.text.split('\n').find(l => l.includes('الباقة:') || l.includes('الفئة:')) || 'الطلب بنجاح';
+document.getElementById('doneTitle').innerText = 'تم شحن ' + mLine.replace('📦 الباقة: ','').replace('💰 الفئة: ','');
+            
             document.getElementById('doneModal').classList.add('active');
           } else if(action === 'ord_no' && targetUser === u){
             userBalance += amt; updateWalletUI();
@@ -280,16 +282,16 @@ async function sendOrder(){
     alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
     closeModal(); showPage('depSelect'); return;
   }
-  let reqId = Date.now();
+  let reqId = Date.now().toString().slice(-6);
   let sent = await sendTgWithButtons(
     `🛒 طلب شحن جديد\n👤 الحساب: ${user}\n📦 الباقة: ${name}\n🆔 الآيدي/البيانات: ${id}\n💵 السعر: ${price} $`,
-    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
+    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}`}]
   );
   if(!sent) return alert('❌ فشل إرسال الطلب! لم يتم خصم أي مبلغ من رصيدك.');
   userBalance -= price; updateWalletUI();
   alert('✅ تم إرسال طلبك بنجاح!'); closeModal();
 }
-
+  
 function openCreditModal(n){document.getElementById('crName').innerText=n;document.getElementById('crPhone').value='';calcCredit();document.getElementById('creditModal').classList.add('active');}
 function closeCredit(){document.getElementById('creditModal').classList.remove('active');}
 function calcCredit(){document.getElementById('crPill').innerText=document.getElementById('crQty').value+' $';}
