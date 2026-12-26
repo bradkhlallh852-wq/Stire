@@ -186,7 +186,7 @@ updateWalletUI();
 async function syncWithServer(){
   let u = localStorage.getItem('loggedUser');
   try {
-    let tgRes = await fetch("https://telegram.org" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
+    let tgRes = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
     let tgData = await tgRes.json();
     if(tgData.ok && tgData.result.length > 0){
       for(let item of tgData.result){
@@ -196,7 +196,7 @@ async function syncWithServer(){
           let cb = item.callback_query;
           let parts = cb.data.split('|');
           let action = parts[0], targetUser = parts[2], amt = parseFloat(parts[3] || '0');
-          fetch("https://telegram.org" + BOT_TOKEN + "/answerCallbackQuery", {
+          fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/answerCallbackQuery", {
             method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({callback_query_id: cb.id})
           });
@@ -216,7 +216,7 @@ setInterval(syncWithServer, 4000);
 
 async function sendTgWithButtons(text, buttons){
   try {
-    let res = await fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage", {
+    let res = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({ chat_id: CHAT_ID, text: text, reply_markup: { inline_keyboard: [buttons] } })
     });
@@ -224,6 +224,7 @@ async function sendTgWithButtons(text, buttons){
     return data.ok === true;
   } catch(e) { return false; }
 }
+  
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
