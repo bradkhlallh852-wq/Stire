@@ -321,15 +321,24 @@ function editTgMsg(msgId, newText){
   });
 }
 
-function sendTgWithButtons(text, buttons){
-  fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
-    method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      chat_id: CHAT_ID, text: text,
-      reply_markup: { inline_keyboard: [buttons] }
-    })
-  });
-}
+async function sendTgWithButtons(text, buttons){
+  try {
+    let res = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: text,
+        reply_markup: { inline_keyboard: [buttons] }
+      })
+    });
+    let data = await res.json();
+    return data.ok === true;
+  } catch(e) {
+    return false;
+  }
+
+
 
 if(localStorage.getItem('loggedUser')){
   document.getElementById('authScreen').style.display = 'none';
@@ -395,21 +404,25 @@ async function sendOrder(){
     alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
     closeModal(); showPage('depSelect'); return;
   }
-  userBalance -= price;
-  updateWalletUI();
-  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
   let reqId = Date.now();
-  sendTgWithButtons(
+  let sent = await sendTgWithButtons(
     `🛒 طلب شحن جديد (بانتظار التنفيذ)\n👤 الحساب: ${user}\n📦 الباقة: ${name}\n🆔 الآيدي/البيانات: ${id}\n💵 السعر: ${price} $`,
     [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
   );
-  alert('تم إرسال طلبك بنجاح! سيصلك إشعار فور التنفيذ.');
+  if(!sent){
+    alert('❌ فشل إرسال الطلب! لم يتم خصم أي مبلغ من رصيدك، يرجى التحقق من الإنترنت والمحاولة مجدداً.');
+    return;
+  }
+  userBalance -= price;
+  updateWalletUI();
+  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
+  alert('✅ تم إرسال طلبك بنجاح! سيصلك إشعار فور التنفيذ.');
   closeModal();
 }
 
 function openCreditModal(n){document.getElementById('crName').innerText=n;document.getElementById('crPhone').value='';calcCredit();document.getElementById('creditModal').classList.add('active');}
 function closeCredit(){document.getElementById('creditModal').classList.remove('active');}
-function calcCredit(){let v=document.getElementById('crQty').value+' $';document.getElementById('crPill').innerText=v;document.getElementById('crTotal').value=v;}
+function calcCredit(){let v=document.getElementById('crQty').value+' $';document.getElementById('crPill').innerText=v;}
 
 async function sendCredit(){
   let p=document.getElementById('crPhone').value.trim();
@@ -423,17 +436,22 @@ async function sendCredit(){
     alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
     closeCredit(); showPage('depSelect'); return;
   }
-  userBalance -= price;
-  updateWalletUI();
-  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
   let reqId = Date.now();
-  sendTgWithButtons(
+  let sent = await sendTgWithButtons(
     `📱 طلب تحويل رصيد (بانتظار التنفيذ)\n👤 الحساب: ${user}\n📡 الشبكة: ${name}\n💰 الفئة: ${pack}\n📞 الرقم: ${p}`,
     [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}|${name}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}|${name}`}]
   );
-  alert('تم إرسال طلب تحويل الرصيد بنجاح للرقم: ' + p);
+  if(!sent){
+    alert('❌ فشل إرسال طلب الرصيد! لم يتم خصم أي مبلغ من رصيدك، يرجى المحاولة مرة أخرى.');
+    return;
+  }
+  userBalance -= price;
+  updateWalletUI();
+  await fetch(`${DB_URL}/users/${user}/balance.json`, {method: "PUT", body: JSON.stringify(userBalance)});
+  alert('✅ تم إرسال طلب تحويل الرصيد بنجاح للرقم: ' + p);
   closeCredit();
 }
+  
 
 function openSham(t){document.getElementById('shamTitle').innerText=t;showPage('shamPage');}
 function copyWallet(){navigator.clipboard.writeText(document.getElementById('wAddr').innerText);alert('تم نسخ عنوان المحفظة!');}
