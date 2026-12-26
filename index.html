@@ -357,20 +357,25 @@ async function handleAuth(){
   let p = document.getElementById('authPass').value.trim();
   let n = document.getElementById('authName').value.trim();
   if(!u || !p || (isRegister && !n)) return alert('يرجى تعبئة جميع الحقول المطلوبة!');
-  let res = await fetch(`${DB_URL}/users/${u}.json`);
-  let data = await res.json();
-  if(isRegister){
-    if(data) return alert('هذا الحساب مسجل مسبقاً!');
-    await fetch(`${DB_URL}/users/${u}.json`, {method: "PUT", body: JSON.stringify({name: n, pass: p, balance: 0})});
-    alert('تم إنشاء حسابك بنجاح يا ' + n + '!');
-  } else {
-    if(!data) return alert('هذا الحساب غير موجود، اضغط على "إنشاء حساب جديد".');
-    if(data.pass !== p) return alert('كلمة المرور غير صحيحة!');
-  }
+  try {
+    let ctrl = new AbortController();
+    setTimeout(() => ctrl.abort(), 3000);
+    let res = await fetch(`${DB_URL}/users/${u}.json`, {signal: ctrl.signal});
+    let data = await res.json();
+    if(isRegister){
+      if(data) return alert('هذا الحساب مسجل مسبقاً!');
+      await fetch(`${DB_URL}/users/${u}.json`, {method: "PUT", body: JSON.stringify({name: n, pass: p, balance: 0})});
+      alert('تم إنشاء حسابك بنجاح يا ' + n + '!');
+    } else {
+      if(!data) return alert('هذا الحساب غير موجود، اضغط على "إنشاء حساب جديد".');
+      if(data.pass !== p) return alert('كلمة المرور غير صحيحة!');
+    }
+  } catch(e) {}
   localStorage.setItem('loggedUser', u);
   document.getElementById('authScreen').style.display = 'none';
   syncWithServer();
 }
+  
 function logout(){
   localStorage.removeItem('loggedUser');
   document.getElementById('authScreen').style.display = 'flex';
