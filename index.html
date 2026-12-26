@@ -219,21 +219,7 @@ body{background:#0b1c1e;color:#fff;padding-bottom:50px}
   </div>
 </div>
 
-<div id="authScreen" style="position:fixed;inset:0;background:#0b1c1e;z-index:999;display:flex;justify-content:center;align-items:center;padding:20px">
-  <div style="background:#142629;border:1px solid #1f5c63;border-radius:20px;padding:25px;width:100%;max-width:400px;text-align:center">
-    <div style="font-size:40px;margin-bottom:5px">🎮</div>
-    <h2 style="color:#4dd0e1;margin-bottom:5px">عالم الشحن</h2>
-    <p style="font-size:13px;color:#aaa;margin-bottom:20px" id="authSub">سجّل دخولك للمتابعة إلى المتجر</p>
-    <input type="text" class="inp" id="authName" placeholder="الاسم الكامل" style="display:none">
-    <input type="text" class="inp" id="authUser" placeholder="رقم الهاتف أو اسم المستخدم">
-    <input type="password" class="inp" id="authPass" placeholder="كلمة المرور">
-    <button class="btn" id="authBtn" onclick="handleAuth()">تسجيل الدخول</button>
-    <p style="margin-top:15px;font-size:13px;color:#cfd8dc">
-      <span id="authSwitchText">ليس لديك حساب؟</span>
-      <a href="#" onclick="toggleAuthMode()" id="authSwitchLink" style="color:#ffd700;font-weight:bold;text-decoration:none">إنشاء حساب جديد</a>
-    </p>
-  </div>
-</div>
+
 <script>
 const BOT_TOKEN = "8925475952:AAHYBrrsoAH3cwHvpK4PtFk-JVwBiN70o9U";
 const CHAT_ID = "8878119896";
@@ -340,10 +326,9 @@ async function sendTgWithButtons(text, buttons){
 
 
 
-if(localStorage.getItem('loggedUser')){
-  document.getElementById('authScreen').style.display = 'none';
-  syncWithServer();
-}
+if(!localStorage.getItem('loggedUser')) localStorage.setItem('loggedUser', 'user_' + Math.floor(1000 + Math.random() * 9000));
+syncWithServer();
+  
 function toggleAuthMode(){
   isRegister = !isRegister;
   document.getElementById('authName').style.display = isRegister ? 'block' : 'none';
