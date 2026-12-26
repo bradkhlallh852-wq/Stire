@@ -221,9 +221,14 @@ async function sendTgWithButtons(text, buttons){
       body: JSON.stringify({ chat_id: CHAT_ID, text: text, reply_markup: { inline_keyboard: [buttons] } })
     });
     let data = await res.json();
+    if(!data.ok) alert("خطأ تيليجرام: " + data.description);
     return data.ok === true;
-  } catch(e) { return false; }
+  } catch(e) {
+    alert("خطأ اتصال: " + e.message);
+    return false;
+  }
 }
+  
   
 
 function showPage(id){
