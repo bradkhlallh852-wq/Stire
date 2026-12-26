@@ -194,7 +194,7 @@ function updateWalletUI(){
 }
 updateWalletUI();
 
-  async function syncWithServer(){
+async function syncWithServer(){
   let u = localStorage.getItem('loggedUser');
   try {
     let tgRes = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
@@ -206,7 +206,7 @@ updateWalletUI();
         if(item.callback_query){
           let cb = item.callback_query;
           let parts = cb.data.split('|');
-          let action = parts[0], targetUser = parts[2], amt = parseFloat(parts[3] || '0'), packName = parts[4] || '';
+          let action = parts[0], targetUser = parts[2], amt = parseFloat(parts[3] || '0');
           fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/answerCallbackQuery", {
             method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({callback_query_id: cb.id})
@@ -216,23 +216,42 @@ updateWalletUI();
             method: "POST", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({chat_id: CHAT_ID, message_id: cb.message.message_id, text: cb.message.text + statusTxt})
           });
+          let mBox = document.getElementById('doneModal');
+          let mSheet = mBox.querySelector('.sheet');
+          let mIcon = mSheet.querySelector('div');
+          let mTitle = document.getElementById('doneTitle');
+          let mBadge = mSheet.querySelectorAll('div')[1];
           if(action === 'dep_ok' && targetUser === u){
             userBalance += amt; updateWalletUI();
-            alert('✅ تم قبول إيداعك وإضافة ' + amt.toFixed(2) + ' $ لرصيدك!');
+            mSheet.style.borderColor = '#2e7d32'; mIcon.innerText = '✅';
+            mTitle.style.color = '#4caf50'; mTitle.innerText = 'تم إضافة رصيدك بنجاح: ' + amt.toFixed(2) + ' $';
+            mBadge.style.background = '#1c3b2b'; mBadge.style.color = '#a5d6a7'; mBadge.innerText = 'حالة الإيداع: مقبول ✔️';
+            mBox.classList.add('active');
+          } else if(action === 'dep_no' && targetUser === u){
+            mSheet.style.borderColor = '#c62828'; mIcon.innerText = '❌';
+            mTitle.style.color = '#ef5350'; mTitle.innerText = 'تم رفض طلب إضافة الرصيد';
+            mBadge.style.background = '#3b1c1c'; mBadge.style.color = '#ef9a9a'; mBadge.innerText = 'حالة الإيداع: مرفوض ❌';
+            mBox.classList.add('active');
           } else if(action === 'ord_ok' && targetUser === u){
             let mLine = cb.message.text.split('\n').find(l => l.includes('الباقة:') || l.includes('الفئة:')) || 'الطلب بنجاح';
-document.getElementById('doneTitle').innerText = 'تم شحن ' + mLine.replace('📦 الباقة: ','').replace('💰 الفئة: ','');
-            
-            document.getElementById('doneModal').classList.add('active');
+            mSheet.style.borderColor = '#2e7d32'; mIcon.innerText = '✅';
+            mTitle.style.color = '#4caf50'; mTitle.innerText = 'تم شحن ' + mLine.replace('📦 الباقة: ','').replace('💰 الفئة: ','');
+            mBadge.style.background = '#1c3b2b'; mBadge.style.color = '#a5d6a7'; mBadge.innerText = 'حالة المنتج: مقبول ✔️';
+            mBox.classList.add('active');
           } else if(action === 'ord_no' && targetUser === u){
             userBalance += amt; updateWalletUI();
-            alert('❌ تم رفض طلب (' + packName + ') وإعادة ' + amt.toFixed(2) + ' $ لرصيدك.');
+            mSheet.style.borderColor = '#c62828'; mIcon.innerText = '❌';
+            mTitle.style.color = '#ef5350'; mTitle.innerText = 'تم رفض الطلب وإعادة ' + amt.toFixed(2) + ' $';
+            mBadge.style.background = '#3b1c1c'; mBadge.style.color = '#ef9a9a'; mBadge.innerText = 'حالة المنتج: مرفوض ❌';
+            mBox.classList.add('active');
           }
         }
       }
     }
   } catch(e){}
 }
+  
+  
 setInterval(syncWithServer, 4000);
   
 
