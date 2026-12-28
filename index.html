@@ -1,364 +1,147 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عالم الشحن</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#0b1c1e;color:#fff;padding-bottom:50px}
-.navbar{background:linear-gradient(90deg,#0d5c63,#147a82);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-.logo{font-size:18px;font-weight:800;cursor:pointer}
-.nav-btns{display:flex;gap:8px;align-items:center}
-.wallet-btn{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;color:#ffd700;border:1px solid #ffd700;cursor:pointer}
-.back-btn{background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;display:none}
-.page{display:none}.page.active{display:block}
-.banner{margin:15px;background:linear-gradient(135deg,#106b63,#1b9aaa);border-radius:15px;padding:20px}
-.banner h2{font-size:16px;font-weight:800;margin-bottom:5px}
-.banner p{font-size:13px;color:#e0f7fa}
-.search-box{width:calc(100% - 30px);margin:0 15px 20px;background:#162a2d;border:1px solid #244247;padding:13px 18px;border-radius:25px;color:#fff;font-size:15px;outline:none}
-.title{padding:15px 18px 10px;font-size:19px;font-weight:800;color:#4dd0e1}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 15px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
-.card{display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.box{width:100%;aspect-ratio:1/1;background:linear-gradient(180deg,#123e42,#0d2b2e);border:1px solid #1f5c63;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px;text-align:center}
-.icon{font-size:30px;margin-bottom:4px}
-.en{font-size:11px;font-weight:800;color:#4dd0e1}
-.lbl{margin-top:7px;font-size:13px;font-weight:700;text-align:center}
-.uc{background:#ffd700;color:#000;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;margin-top:4px}
-.sham-box{background:#111618;border:1px solid #2b3538;margin:15px;padding:20px;border-radius:16px}
-.rules{font-size:13px;color:#cfd8dc;line-height:1.8;margin-bottom:15px;padding-right:15px}
-.copy-box{background:#d4b106;color:#000;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px;margin-bottom:15px;cursor:pointer;word-break:break-all}
-.inp{width:100%;background:#1c2427;border:1px solid #324045;padding:14px;border-radius:12px;color:#fff;font-size:15px;outline:none;margin-bottom:12px}
-.btn{width:100%;background:#d4b106;color:#000;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;justify-content:center;align-items:flex-end}
-.modal.active{display:flex}
-.sheet{background:#142629;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:25px 20px;border-top:2px solid #1f5c63}
-.m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.pill{background:#233d42;padding:6px 14px;border-radius:20px;font-weight:800;color:#ffd700;font-size:14px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برق ستور | الرئيسية</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #09262c;
+            --bg-header: #064e59;
+            --bg-card: #0c353d;
+            --bg-input: #14363d;
+            --accent-green: #22c55e;
+            --accent-teal: #14b8a6;
+            --text-main: #ffffff;
+            --border-color: #164e59;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); min-height: 100vh; padding-bottom: 40px; }
+        header {
+            background-color: var(--bg-header); padding: 12px 18px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; color: #fff; cursor: pointer; }
+        .brand-logo {
+            background: linear-gradient(135deg, #22c55e, #0ea5e9); width: 36px; height: 36px;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+        .header-icons { display: flex; align-items: center; gap: 14px; font-size: 1.2rem; cursor: pointer; }
+        .wallet-pill {
+            background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+            display: flex; align-items: center; gap: 6px; color: #4ade80;
+        }
+        .hero-banner {
+            margin: 18px 15px; padding: 26px 20px; border-radius: 16px;
+            background: radial-gradient(circle at top, #135d66 0%, #09262c 100%);
+            border: 1px solid var(--border-color); text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .hero-banner h1 { font-size: 1.45rem; font-weight: 800; color: #4ade80; margin-bottom: 4px; }
+        .hero-banner h2 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .hero-banner p { font-size: 0.85rem; color: #cbd5e1; }
+        .search-container { padding: 0 15px; margin-bottom: 22px; }
+        .search-input {
+            width: 100%; background-color: var(--bg-input); border: 1px solid var(--border-color);
+            padding: 13px 20px; border-radius: 50px; color: #fff; font-size: 0.95rem; outline: none;
+        }
+        .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 15px; }
+        .cat-card { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: 0.2s; }
+        .cat-card:active { transform: scale(0.95); }
+        .cat-box {
+            width: 100%; aspect-ratio: 1 / 1; background: linear-gradient(145deg, #10424c, #092930);
+            border: 1px solid #1b5e6b; border-radius: 16px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; padding: 8px; text-align: center;
+        }
+        .cat-emoji { font-size: 2.1rem; margin-bottom: 6px; }
+        .cat-en { font-size: 0.62rem; font-weight: 800; color: #4ade80; text-transform: uppercase; }
+        .cat-ar-sub { font-size: 0.58rem; color: #e2e8f0; margin-bottom: 2px; }
+        .cat-title { margin-top: 8px; font-size: 0.85rem; font-weight: 700; text-align: center; }
+        .products-view { display: none; padding: 0 15px; }
+        .products-view.active { display: block; }
+        .back-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--bg-card); padding: 10px 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border-color);
+        }
+        .btn-back { background: var(--bg-header); color: white; border: none; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+        .items-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 15px 10px; text-align: center; cursor: pointer; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center; padding: 18px; }
+        .modal.active { display: flex; }
+        .modal-box { background: var(--bg-body); border: 1px solid var(--bg-header); border-radius: 18px; width: 100%; max-width: 400px; padding: 20px; position: relative; }
+        .close-modal { position: absolute; top: 14px; left: 14px; background: var(--bg-card); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .modal-box h3 { color: #4ade80; margin-bottom: 15px; font-size: 1.1rem; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; color: #fff; outline: none; }
+        .info-alert { background: rgba(20,184,166,0.15); border-right: 3px solid #22c55e; padding: 10px; border-radius: 8px; font-size: 0.82rem; margin-bottom: 12px; line-height: 1.6; }
+        .btn-action { width: 100%; padding: 12px; background: linear-gradient(135deg, #16a34a, #0d9488); color: white; border: none; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
+    </style>
 </head>
 <body>
-<header class="navbar">
-  <div class="logo" onclick="goHome()">🎮 عالم الشحن</div>
-  <div class="nav-btns">
-    <div class="wallet-btn" id="walletDisplay" onclick="showPage('depSelect')">0.00 $ +</div>
-    <button class="back-btn" id="backBtn" onclick="goBack()">رجوع ⬅</button>
-  </div>
-</header>
-<div id="homePage" class="page active">
-  <div class="banner"><h2>أغلب منتجاتنا تعمل بشكل آلي وعلى مدار الساعة ⚡</h2><p>شحن فوري للألعاب والتطبيقات عبر شام كاش (سوري / دولار)</p></div>
-  <input type="text" class="search-box" placeholder="بحث في الأقسام..." onkeyup="filter(this,'homeGrid')">
-  <div class="grid-3" id="homeGrid">
-    <div class="card" onclick="showPage('gamesPage')"><div class="box"><div class="icon">🎯</div><div class="en">THE GAMES</div></div><span class="lbl">شحن الألعاب</span></div>
-    <div class="card" onclick="showPage('appsPage')"><div class="box"><div class="icon">💬</div><div class="en">CHAT APPS</div></div><span class="lbl">شحن التطبيقات</span></div>
-    <div class="card" onclick="showPage('creditsPage')"><div class="box"><div class="icon">📱</div><div class="en">CREDITS</div></div><span class="lbl">خدمات الرصيد</span></div>
-    <div class="card" onclick="showPage('depSelect')"><div class="box"><div class="icon">💳</div><div class="en">SHAM CASH</div></div><span class="lbl">إضافة رصيد</span></div>
-  </div>
-</div>
+    <header>
+        <div class="brand" onclick="goHome()"><div class="brand-logo">⚡</div><span>برق ستور</span></div>
+        <div class="header-icons">
+            <div class="wallet-pill" onclick="openDepositModal()"><span>+ $ 0.00</span></div>
+            <span onclick="openDepositModal()">☰</span>
+        </div>
+    </header>
 
-<div id="gamesPage" class="page">
-  <div class="title">شحن الألعاب</div>
-  <div class="grid-3">
-    <div class="card" onclick="showPage('pubgPage')"><div class="box"><div class="icon">🪖</div><div class="en">PUBG</div></div><span class="lbl">ببجي موبايل</span></div>
-    <div class="card" onclick="showPage('ffPage')"><div class="box"><div class="icon">🔥</div><div class="en">FREE FIRE</div></div><span class="lbl">فري فاير</span></div>
-  </div>
-</div>
-
-<div id="pubgPage" class="page">
-  <div class="title">ببجي موبايل</div>
-  <div class="grid-3">
-    <div class="card" onclick="openModal('ببجي 60 شدة','1.05 $')"><div class="box"><div class="icon">💵</div><div class="en">60 UC</div><span class="uc">1.05 $</span></div><span class="lbl">60 شدة</span></div>
-    <div class="card" onclick="openModal('ببجي 325 شدة','5.00 $')"><div class="box"><div class="icon">💵</div><div class="en">325 UC</div><span class="uc">5.00 $</span></div><span class="lbl">325 شدة</span></div>
-    <div class="card" onclick="openModal('ببجي 660 شدة','9.80 $')"><div class="box"><div class="icon">💰</div><div class="en">660 UC</div><span class="uc">9.80 $</span></div><span class="lbl">660 شدة</span></div>
-    <div class="card" onclick="openModal('ببجي 1800 شدة','24.50 $')"><div class="box"><div class="icon">💰</div><div class="en">1800 UC</div><span class="uc">24.50 $</span></div><span class="lbl">1800 شدة</span></div>
-  </div>
-</div>
-
-<div id="ffPage" class="page">
-  <div class="title">فري فاير</div>
-  <div class="grid-3">
-    <div class="card" onclick="openModal('فري فاير 100 جوهرة','1.15 $')"><div class="box"><div class="icon">💎</div><div class="en">100 GEM</div><span class="uc">1.15 $</span></div><span class="lbl">100 جوهرة</span></div>
-    <div class="card" onclick="openModal('فري فاير 310 جوهرة','3.35 $')"><div class="box"><div class="icon">💎</div><div class="en">310 GEM</div><span class="uc">3.35 $</span></div><span class="lbl">310 جوهرة</span></div>
-    <div class="card" onclick="openModal('فري فاير 520 جوهرة','5.40 $')"><div class="box"><div class="icon">💠</div><div class="en">520 GEM</div><span class="uc">5.40 $</span></div><span class="lbl">520 جوهرة</span></div>
-    <div class="card" onclick="openModal('فري فاير 1060 جوهرة','10.70 $')"><div class="box"><div class="icon">💠</div><div class="en">1060 GEM</div><span class="uc">10.70 $</span></div><span class="lbl">1060 جوهرة</span></div>
-    <div class="card" onclick="openModal('عضوية أسبوعية','2.20 $')"><div class="box"><div class="icon">🎫</div><div class="en">WEEKLY</div><span class="uc">2.20 $</span></div><span class="lbl">أسبوعية</span></div>
-  </div>
-</div>
-
-<div id="appsPage" class="page">
-  <div class="title">شحن التطبيقات</div>
-  <div class="grid-3">
-    <div class="card" onclick="openModal('فور فن','2.50 $')"><div class="box"><div class="icon">🟡</div><div class="en">4 FUN</div><span class="uc">2.50 $</span></div><span class="lbl">فور فن</span></div>
-    <div class="card" onclick="openModal('لاما شات','2.50 $')"><div class="box"><div class="icon">🦙</div><div class="en">LAMA CHAT</div><span class="uc">2.50 $</span></div><span class="lbl">لاما شات</span></div>
-    <div class="card" onclick="openModal('زينا لايف','2.50 $')"><div class="box"><div class="icon">✨</div><div class="en">XENA LIVE</div><span class="uc">2.50 $</span></div><span class="lbl">زينا لايف</span></div>
-    <div class="card" onclick="openModal('أوهلا','2.50 $')"><div class="box"><div class="icon">👻</div><div class="en">OOHLA</div><span class="uc">2.50 $</span></div><span class="lbl">أوهلا</span></div>
-    <div class="card" onclick="openModal('بيجو لايف','2.30 $')"><div class="box"><div class="icon">🦖</div><div class="en">BIGO LIVE</div><span class="uc">2.30 $</span></div><span class="lbl">بيجو لايف</span></div>
-  </div>
-</div>
-
-<div id="creditsPage" class="page">
-  <div class="title">خدمات الرصيد</div>
-  <div class="grid-2">
-    <div class="card" onclick="openCreditModal('وحدات سيريتل (SYRIATEL)')"><div class="box"><div class="icon">🔴</div><div class="en">SYRIATEL</div></div><span class="lbl">وحدات سيريتل</span></div>
-    <div class="card" onclick="openCreditModal('وحدات MTN (MTN SYRIA)')"><div class="box"><div class="icon">🟡</div><div class="en">MTN SYRIA</div></div><span class="lbl">وحدات MTN</span></div>
-  </div>
-</div>
-  
-
-<div id="depSelect" class="page">
-  <div class="title">إضافة رصيد - اختر العملة</div>
-  <div class="grid-2">
-    <div class="card" onclick="openSham('شام كاش سوري | يدوي')"><div class="box"><div class="icon">🇸🇾</div><div class="en">SHAM CASH SYP</div></div><span class="lbl">شام كاش سوري</span></div>
-    <div class="card" onclick="openSham('شام كاش دولار | يدوي')"><div class="box"><div class="icon">💲</div><div class="en">SHAM CASH USD</div></div><span class="lbl">شام كاش دولار</span></div>
-  </div>
-</div>
-
-<div id="shamPage" class="page">
-  <div class="title" id="shamTitle">شام كاش</div>
-  <div class="sham-box">
-    <ul class="rules">
-      <li>مدة قبول الإيداع من 1 دقيقة إلى 30 دقيقة.</li>
-      <li>قم بالتحويل إلى عنوان محفظة شام كاش التالي (اضغط للنسخ):</li>
-    </ul>
-    <div class="copy-box" onclick="copyWallet()">
-      <span id="wAddr">cb8cb871c49a8032cfd45c5cee517ebb</span>
-      <span>📋 نسخ</span>
+    <div class="hero-banner">
+        <div style="font-size:2rem; opacity:0.3; margin-bottom:-8px;">👑</div>
+        <h1>أهلاً وسهلاً بكم</h1>
+        <h2>في موقع برق ستور</h2>
+        <p>وجهتكم الأولى لتلبية احتياجاتكم الرقمية والشحن الفوري</p>
     </div>
-    <input type="text" class="inp" id="txId" placeholder="رقم العملية">
-    <input type="number" class="inp" id="txAmt" placeholder="القيمة المحوّلة">
-    <input type="text" class="inp" id="sName" placeholder="اسم المحوّل من الشام كاش">
-    <button class="btn" onclick="sendDep()">إرسال طلب الإيداع</button>
-  </div>
-</div>
 
-<div class="modal" id="cModal">
-  <div class="sheet">
-    <div class="m-head">
-      <span class="pill" id="mPill">1.05 $</span>
-      <strong id="mName">ببجي 60 شدة</strong>
-      <button onclick="closeModal()" style="background:none;border:none;color:#aaa;font-size:22px">✕</button>
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="بحث في الأقسام والخدمات..." onkeyup="searchCategories()">
     </div>
-    <label style="font-size:12px;color:#aaa">السعر الإجمالي:</label>
-    <input type="text" class="inp" id="mTotal" readonly style="font-weight:800;color:#ffd700">
-    <label style="font-size:12px;color:#aaa">الآيدي / الرقم / الرابط:</label>
-    <input type="text" class="inp" id="pId" placeholder="أدخل الآيدي أو الرقم هنا...">
-    <button class="btn" style="background:#147a82;color:#fff" onclick="sendOrder()">تأكيد الشحن الآن</button>
-  </div>
-</div>
 
-<div class="modal" id="creditModal">
-  <div class="sheet">
-    <div class="m-head">
-      <span class="pill" id="crPill">0.75 $</span>
-      <strong id="crName">وحدات MTN</strong>
-      <button onclick="closeCredit()" style="background:none;border:none;color:#aaa;font-size:22px">✕</button>
+    <div class="categories-grid" id="categoriesGrid">
+        <div class="cat-card" data-name="شحن الألعاب ببجي فري فاير games" onclick="openCategory('games', 'شحن الألعاب')">
+            <div class="cat-box"><div class="cat-emoji">🎮</div><div class="cat-ar-sub">شحن الألعاب</div><div class="cat-en">THE GAMES</div></div>
+            <div class="cat-title">شحن الألعاب</div>
+        </div>
+        <div class="cat-card" data-name="شحن التطبيقات تيك توك لايكي بيجو apps" onclick="openCategory('apps', 'شحن التطبيقات')">
+            <div class="cat-box"><div class="cat-emoji">💬</div><div class="cat-ar-sub">شحن التطبيقات</div><div class="cat-en">CHAT APPS</div></div>
+            <div class="cat-title">شحن التطبيقات</div>
+        </div>
+        <div class="cat-card" data-name="خدمات الرصيد وحدات سيريتيل ام تي ان credits" onclick="openCategory('credits', 'خدمات الرصيد')">
+            <div class="cat-box"><div class="cat-emoji">📱</div><div class="cat-ar-sub">خدمات الرصيد</div><div class="cat-en">CREDITS</div></div>
+            <div class="cat-title">خدمات الرصيد</div>
+        </div>
+        <div class="cat-card" data-name="المتاجر الرقمية بطاقات جوجل بلاي ايتونز gift cards" onclick="openCategory('cards', 'المتاجر الرقمية')">
+            <div class="cat-box"><div class="cat-emoji">🎁</div><div class="cat-ar-sub">المتاجر الرقمية</div><div class="cat-en">GIFT CARDS</div></div>
+            <div class="cat-title">المتاجر الرقمية</div>
+        </div>
+        <div class="cat-card" data-name="الدفع الالكتروني شام كاش ايداع رصيد payment" onclick="openDepositModal()">
+            <div class="cat-box"><div class="cat-emoji">💳</div><div class="cat-ar-sub">الدفع الإلكتروني</div><div class="cat-en">E.PAYMENT</div></div>
+            <div class="cat-title">الدفع الإلكتروني</div>
+        </div>
+        <div class="cat-card" data-name="موسيقى وأفلام نتفلكس شاهد سبوتيفاي music movies" onclick="openCategory('media', 'موسيقى وأفلام')">
+            <div class="cat-box"><div class="cat-emoji">🎬</div><div class="cat-ar-sub">موسيقى وأفلام</div><div class="cat-en">MUSIC & MOVIES</div></div>
+            <div class="cat-title">موسيقى وأفلام</div>
+        </div>
+        <div class="cat-card" data-name="سوشيال ميديا رشق متابعين انستغرام تيليغرام social" onclick="openCategory('social', 'سوشيال ميديا')">
+            <div class="cat-box"><div class="cat-emoji">🚀</div><div class="cat-ar-sub">سوشيال ميديا</div><div class="cat-en">SOCIAL MEDIA</div></div>
+            <div class="cat-title">سوشيال ميديا</div>
+        </div>
     </div>
-    <div style="margin-bottom:12px">
-      <label style="font-size:12px;color:#aaa">الفئة (عملة جديدة):</label>
-      <select class="inp" id="crQty" onchange="calcCredit()" style="margin-bottom:0">
-        <option value="0.75">100 ل.س جديدة (0.75 $)</option>
-        <option value="1.50">200 ل.س جديدة (1.50 $)</option>
-        <option value="2.25">300 ل.س جديدة (2.25 $)</option>
-        <option value="3.70">500 ل.س جديدة (3.70 $)</option>
-        <option value="7.40">1,000 ل.س جديدة (7.40 $)</option>
-        <option value="14.80">2,000 ل.س جديدة (14.80 $)</option>
-      </select>
+
+    <div class="products-view" id="productsView">
+        <div class="back-bar">
+            <span id="currentCatTitle" style="font-weight: 800; color: #4ade80;">القسم</span>
+            <button class="btn-back" onclick="goHome()">العودة للأقسام ↩</button>
+        </div>
+        <div class="items-list" id="itemsList"></div>
     </div>
-    <label style="font-size:12px;color:#aaa">رقم الهاتف:</label>
-    <input type="number" class="inp" id="crPhone" placeholder="09xxxxxxxx">
-    <button class="btn" style="background:#147a82;color:#fff" onclick="sendCredit()">تحويل الرصيد الآن</button>
-  </div>
-</div>
-  <div class="modal" id="doneModal" style="align-items:center;padding:20px">
-  <div class="sheet" style="border-radius:20px;border:2px solid #2e7d32;text-align:center;padding:30px 20px">
-    <div style="font-size:48px;margin-bottom:10px">✅</div>
-    <h3 id="doneTitle" style="color:#4caf50;font-size:20px;margin-bottom:8px">تم شحن: ببجي 60 شدة</h3>
-    <div style="background:#1c3b2b;color:#a5d6a7;padding:8px 16px;border-radius:12px;display:inline-block;font-weight:800;font-size:14px;margin-bottom:20px">
-      حالة المنتج: مقبول ✔️
-    </div>
-    <button class="btn" style="background:#2e7d32;color:#fff" onclick="document.getElementById('doneModal').classList.remove('active')">حسناً</button>
-  </div>
-  </div>
-  
-<script>
-const BOT_TOKEN = "8925475952:AAHYBrrsoAH3cwHvpK4PtFk-JVwBiN70o9U";
-const CHAT_ID = "8878119896";
 
-let hist=['homePage'];
-let userBalance = parseFloat(localStorage.getItem('localBal') || '0');
-let lastUpdateId = parseInt(localStorage.getItem('lastUpdateId') || '0');
-if(!localStorage.getItem('loggedUser')) localStorage.setItem('loggedUser', 'user_' + Math.floor(1000 + Math.random() * 9000));
-
-function updateWalletUI(){
-  document.getElementById('walletDisplay').innerText = userBalance.toFixed(2) + ' $ +';
-  localStorage.setItem('localBal', userBalance.toFixed(2));
-}
-updateWalletUI();
-
-async function syncWithServer(){
-  let u = localStorage.getItem('loggedUser');
-  try {
-    let tgRes = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/getUpdates?offset=" + (lastUpdateId + 1));
-    let tgData = await tgRes.json();
-    if(tgData.ok && tgData.result.length > 0){
-      for(let item of tgData.result){
-        lastUpdateId = item.update_id;
-        localStorage.setItem('lastUpdateId', lastUpdateId);
-        if(item.callback_query){
-          let cb = item.callback_query;
-          let parts = cb.data.split('|');
-          let action = parts[0], targetUser = parts[2], amt = parseFloat(parts[3] || '0');
-          fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/answerCallbackQuery", {
-            method: "POST", headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({callback_query_id: cb.id})
-          });
-          let statusTxt = action.endsWith('_ok') ? '\n\n✅ الحالة: مقبول وتم التنفيذ' : '\n\n❌ الحالة: مرفوض';
-          fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/editMessageText", {
-            method: "POST", headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({chat_id: CHAT_ID, message_id: cb.message.message_id, text: cb.message.text + statusTxt})
-          });
-          let mBox = document.getElementById('doneModal');
-          let mSheet = mBox.querySelector('.sheet');
-          let mIcon = mSheet.querySelector('div');
-          let mTitle = document.getElementById('doneTitle');
-          let mBadge = mSheet.querySelectorAll('div')[1];
-          if(action === 'dep_ok' && targetUser === u){
-            userBalance += amt; updateWalletUI();
-            mSheet.style.borderColor = '#2e7d32'; mIcon.innerText = '✅';
-            mTitle.style.color = '#4caf50'; mTitle.innerText = 'تم إضافة رصيدك بنجاح: ' + amt.toFixed(2) + ' $';
-            mBadge.style.background = '#1c3b2b'; mBadge.style.color = '#a5d6a7'; mBadge.innerText = 'حالة الإيداع: مقبول ✔️';
-            mBox.classList.add('active');
-          } else if(action === 'dep_no' && targetUser === u){
-            mSheet.style.borderColor = '#c62828'; mIcon.innerText = '❌';
-            mTitle.style.color = '#ef5350'; mTitle.innerText = 'تم رفض طلب إضافة الرصيد';
-            mBadge.style.background = '#3b1c1c'; mBadge.style.color = '#ef9a9a'; mBadge.innerText = 'حالة الإيداع: مرفوض ❌';
-            mBox.classList.add('active');
-          } else if(action === 'ord_ok' && targetUser === u){
-            let mLine = cb.message.text.split('\n').find(l => l.includes('الباقة:') || l.includes('الفئة:')) || 'الطلب بنجاح';
-            mSheet.style.borderColor = '#2e7d32'; mIcon.innerText = '✅';
-            mTitle.style.color = '#4caf50'; mTitle.innerText = 'تم شحن ' + mLine.replace('📦 الباقة: ','').replace('💰 الفئة: ','');
-            mBadge.style.background = '#1c3b2b'; mBadge.style.color = '#a5d6a7'; mBadge.innerText = 'حالة المنتج: مقبول ✔️';
-            mBox.classList.add('active');
-          } else if(action === 'ord_no' && targetUser === u){
-            userBalance += amt; updateWalletUI();
-            mSheet.style.borderColor = '#c62828'; mIcon.innerText = '❌';
-            mTitle.style.color = '#ef5350'; mTitle.innerText = 'تم رفض الطلب وإعادة ' + amt.toFixed(2) + ' $';
-            mBadge.style.background = '#3b1c1c'; mBadge.style.color = '#ef9a9a'; mBadge.innerText = 'حالة المنتج: مرفوض ❌';
-            mBox.classList.add('active');
-          }
-        }
-      }
-    }
-  } catch(e){}
-}
-  
-  
-setInterval(syncWithServer, 4000);
-  
-
-
-async function sendTgWithButtons(text, buttons){
-  try {
-    let res = await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
-      method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({ chat_id: CHAT_ID, text: text, reply_markup: { inline_keyboard: [buttons] } })
-    });
-    let data = await res.json();
-    if(!data.ok) alert("خطأ تيليجرام: " + data.description);
-    return data.ok === true;
-  } catch(e) {
-    alert("خطأ اتصال: " + e.message);
-    return false;
-  }
-}
-  
-  
-
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if(hist[hist.length-1]!==id)hist.push(id);
-  document.getElementById('backBtn').style.display=(id==='homePage')?'none':'inline-block';
-  window.scrollTo(0,0);
-}
-function goBack(){
-  if(hist.length>1){hist.pop();let p=hist[hist.length-1];document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');document.getElementById('backBtn').style.display=(p==='homePage')?'none':'inline-block';}
-}
-function goHome(){hist=['homePage'];showPage('homePage');}
-function filter(inp,gid){
-  let f=inp.value.toLowerCase();
-  Array.from(document.getElementById(gid).getElementsByClassName('card')).forEach(c=>c.style.display=c.innerText.toLowerCase().includes(f)?'flex':'none');
-}
-function openModal(n,u){document.getElementById('mName').innerText=n;document.getElementById('mPill').innerText=u;document.getElementById('mTotal').value=u;document.getElementById('pId').value='';document.getElementById('cModal').classList.add('active');}
-function closeModal(){document.getElementById('cModal').classList.remove('active');}
-
-async function sendOrder(){
-  let id=document.getElementById('pId').value.trim();
-  let price=parseFloat(document.getElementById('mTotal').value);
-  let name=document.getElementById('mName').innerText;
-  let user=localStorage.getItem('loggedUser');
-  if(!id)return alert('يرجى إدخال البيانات المطلوبة!');
-  if(userBalance < price){
-    alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
-    closeModal(); showPage('depSelect'); return;
-  }
-  let reqId = Date.now().toString().slice(-6);
-  let sent = await sendTgWithButtons(
-    `🛒 طلب شحن جديد\n👤 الحساب: ${user}\n📦 الباقة: ${name}\n🆔 الآيدي/البيانات: ${id}\n💵 السعر: ${price} $`,
-    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}`}]
-  );
-  if(!sent) return alert('❌ فشل إرسال الطلب! لم يتم خصم أي مبلغ من رصيدك.');
-  userBalance -= price; updateWalletUI();
-  alert('✅ تم إرسال طلبك بنجاح!'); closeModal();
-}
-  
-function openCreditModal(n){document.getElementById('crName').innerText=n;document.getElementById('crPhone').value='';calcCredit();document.getElementById('creditModal').classList.add('active');}
-function closeCredit(){document.getElementById('creditModal').classList.remove('active');}
-function calcCredit(){document.getElementById('crPill').innerText=document.getElementById('crQty').value+' $';}
-
-async function sendCredit(){
-  let p=document.getElementById('crPhone').value.trim();
-  let sel=document.getElementById('crQty');
-  let price=parseFloat(sel.value);
-  let pack=sel.options[sel.selectedIndex].text;
-  let name=document.getElementById('crName').innerText;
-  let user=localStorage.getItem('loggedUser');
-  if(!p)return alert('يرجى إدخال رقم الهاتف!');
-  if(userBalance < price){
-    alert('رصيدك غير كافٍ (' + userBalance.toFixed(2) + ' $)! يرجى إيداع رصيد عبر شام كاش أولاً.');
-    closeCredit(); showPage('depSelect'); return;
-  }
-  let reqId = Date.now().toString().slice(-6);
-  let sent = await sendTgWithButtons(
-    `📱 طلب تحويل رصيد\n👤 الحساب: ${user}\n📡 الشبكة: ${name}\n💰 الفئة: ${pack}\n📞 الرقم: ${p}`,
-    [{text: "مقبول ✅", callback_data: `ord_ok|${reqId}|${user}|${price}`}, {text: "مرفوض ❌", callback_data: `ord_no|${reqId}|${user}|${price}`}]
-  );
-  if(!sent) return alert('❌ فشل إرسال طلب الرصيد! لم يتم خصم أي مبلغ من رصيدك.');
-  userBalance -= price; updateWalletUI();
-  alert('✅ تم إرسال طلب تحويل الرصيد بنجاح!'); closeCredit();
-}
-  
-
-
-function openSham(t){document.getElementById('shamTitle').innerText=t;showPage('shamPage');}
-function copyWallet(){navigator.clipboard.writeText(document.getElementById('wAddr').innerText);alert('تم نسخ عنوان المحفظة!');}
-
-async function sendDep(){
-  let tx=document.getElementById('txId').value.trim(),amt=parseFloat(document.getElementById('txAmt').value),s=document.getElementById('sName').value.trim();
-  let t=document.getElementById('shamTitle').innerText;
-  let user=localStorage.getItem('loggedUser');
-  if(!tx||!amt||!s)return alert('يرجى تعبئة جميع الحقول!');
-  let isSyp = t.includes('سوري');
-  let usdAmt = isSyp ? (amt / 135) : amt;
-  let reqId = Date.now();
-  let sent = await sendTgWithButtons(
-    `💳 طلب إيداع جديد\n👤 الحساب: ${user}\n🧑 المحوّل: ${s}\n💱 النوع: ${t}\n💰 المبلغ: ${amt} (${usdAmt.toFixed(2)} $)\n🔢 رقم العملية: ${tx}`,
-    [{text: "نعم، إضافة الرصيد ✅", callback_data: `dep_ok|${reqId}|${user}|${usdAmt.toFixed(2)}`}, {text: "رفض ❌", callback_data: `dep_no|${reqId}|${user}|0`}]
-  );
-  if(!sent) return alert('❌ تعذر إرسال طلب الإيداع، تأكد من الاتصال وحاول مجدداً.');
-  alert('✅ تم إرسال طلب الإيداع بنجاح!'); goHome();
-}
-</script>
-</body>
-</html>
+    <div class="modal" id="orderModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal('orderModal')">✕</button>
+            <h3 id="modalItemTitle">طلب شحن</h3>
+            <div class="form-group"><label>اختر الباقة:</label><select id="packageSelect"></select></div>
+            
